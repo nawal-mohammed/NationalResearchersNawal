@@ -1,0 +1,33 @@
+@host = http://localhost:5193
+@admin = X-User-Id: 1
+@roles = X-User-Roles: Admin
+
+### أنواع الإنتاج العلمي
+GET {{host}}/api/scientific-productions/types
+
+### إنشاء عمل علمي (كمدير)
+POST {{host}}/api/scientific-productions
+Content-Type: application/json
+X-User-Id: 1
+X-User-Roles: Admin
+
+{
+  "title": "بحث تجريبي",
+  "type": "Research",
+  "status": "Published",
+  "publicationYear": 2025,
+  "doi": "10.1000/test123",
+  "publisherName": "مجلة تجريبية",
+  "authors": [ { "researcherId": 1, "authorRole": "FirstAuthor", "authorOrder": 1 } ]
+}
+
+### بحث عن الإنتاج
+GET {{host}}/api/search/productions?q=تجريبي&page=1&pageSize=10
+
+### بحث عن الباحثين
+GET {{host}}/api/search/researchers?q=أحمد
+X-User-Id: 1
+X-User-Roles: Admin
+
+### التحقق من ORCID
+GET {{host}}/api/identifiers/orcid/validate?value=0000-0002-1825-0097
